@@ -2,7 +2,7 @@
 
 A minimal authentication toolkit for FastAPI, inspired by the quick setup style of Better Auth.
 
-fast-auth is experimental. The MVP supports email/password signup, email/password login, database-backed sessions, database table setup, built-in auth pages, and a FastAPI dependency for protected routes.
+fast-auth is experimental. The MVP supports email/password signup, email/password login, database-backed sessions, database table setup, HttpOnly session cookies, and a FastAPI dependency for protected routes.
 
 ## Install
 
@@ -92,10 +92,6 @@ curl http://127.0.0.1:8000/auth/me \
 
 ## Routes
 
-- `GET /login`
-- `GET /signup`
-- `GET /auth/login`
-- `GET /auth/signup`
 - `POST /auth/sign-up/email`
 - `POST /auth/sign-in/email`
 - `POST /auth/sign-out`
@@ -104,8 +100,6 @@ curl http://127.0.0.1:8000/auth/me \
 - `POST /auth/logout`
 - `GET /auth/me`
 - `GET /auth/session`
-
-The built-in login page redirects to `/` after successful sign in, or to `?next=/somewhere` when provided.
 
 ## Example
 

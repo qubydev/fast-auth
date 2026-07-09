@@ -6,15 +6,6 @@ Default base path:
 /auth
 ```
 
-## Pages
-
-- `GET /login`
-- `GET /signup`
-- `GET /auth/login`
-- `GET /auth/signup`
-
-The page routes are rendered from the current auth config.
-
 ## `POST /auth/sign-up/email`
 
 Better Auth-style email/password signup endpoint.

@@ -1,9 +1,7 @@
 from fastapi import APIRouter, Depends, Request, Response
-from fastapi.responses import HTMLResponse
 from fastapi.security import HTTPAuthorizationCredentials
 
 from .dependencies import bearer
-from .pages import login_page, signup_page
 from .schemas import LoginInput, SignupInput, SuccessOutput, TokenOutput, UserOutput
 
 
@@ -11,23 +9,7 @@ def create_auth_router(auth) -> APIRouter:
     router = APIRouter(tags=["auth"])
     base_path = auth.config.base_path.rstrip("/")
 
-    @router.get("/login", response_class=HTMLResponse)
-    async def login_view() -> HTMLResponse:
-        return HTMLResponse(login_page(auth.config))
-
-    @router.get("/signup", response_class=HTMLResponse)
-    async def signup_view() -> HTMLResponse:
-        return HTMLResponse(signup_page(auth.config))
-
     if auth.config.email_and_password.enabled:
-
-        @router.get(f"{base_path}/login", response_class=HTMLResponse)
-        async def auth_login_view() -> HTMLResponse:
-            return HTMLResponse(login_page(auth.config))
-
-        @router.get(f"{base_path}/signup", response_class=HTMLResponse)
-        async def auth_signup_view() -> HTMLResponse:
-            return HTMLResponse(signup_page(auth.config))
 
         async def signup_handler(data: SignupInput, response: Response):
             user = await auth.adapter.create_user(data)
