@@ -1,1 +1,3 @@
-"""Model definitions for fast-auth."""
+from .sqlalchemy import FastAuthUserMixin
+
+__all__ = ["FastAuthUserMixin"]

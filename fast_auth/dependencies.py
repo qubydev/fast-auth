@@ -1,16 +1,38 @@
-from typing import Annotated
+from fastapi import Depends, HTTPException
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
-from fastapi import Depends, Header
+from .security.tokens import decode_access_token
+
+bearer = HTTPBearer(auto_error=False)
 
 
-async def get_bearer_token(
-    authorization: Annotated[str | None, Header()] = None,
-) -> str | None:
-    if not authorization:
-        return None
+def get_current_user_factory(auth):
+    async def get_current_user(
+        credentials: HTTPAuthorizationCredentials | None = Depends(bearer),
+    ):
+        if credentials is None:
+            raise HTTPException(status_code=401, detail="Invalid authentication")
 
-    scheme, _, token = authorization.partition(" ")
-    if scheme.lower() != "bearer" or not token:
-        return None
+        try:
+            payload = decode_access_token(
+                credentials.credentials,
+                auth.config.secret_key,
+                auth.config.token_algorithm,
+            )
+            user_id = payload.get("sub")
+        except Exception as exc:
+            raise HTTPException(
+                status_code=401,
+                detail="Invalid authentication",
+            ) from exc
 
-    return token
+        if not user_id:
+            raise HTTPException(status_code=401, detail="Invalid authentication")
+
+        user = await auth.adapter.get_user_by_id(str(user_id))
+        if user is None:
+            raise HTTPException(status_code=401, detail="Invalid authentication")
+
+        return user
+
+    return get_current_user

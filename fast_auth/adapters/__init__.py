@@ -1,1 +1,4 @@
-"""Persistence and provider adapters for fast-auth."""
+from .base import BaseAuthAdapter
+from .sqlalchemy import SQLAlchemyAuthAdapter
+
+__all__ = ["BaseAuthAdapter", "SQLAlchemyAuthAdapter"]

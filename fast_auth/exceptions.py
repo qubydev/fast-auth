@@ -1,10 +1,16 @@
-class FastAuthError(Exception):
-    pass
+from fastapi import HTTPException
 
 
-class AuthenticationError(FastAuthError):
-    pass
+class InvalidCredentials(HTTPException):
+    def __init__(self) -> None:
+        super().__init__(status_code=401, detail="Invalid credentials")
 
 
-class AuthorizationError(FastAuthError):
-    pass
+class UserAlreadyExists(HTTPException):
+    def __init__(self) -> None:
+        super().__init__(status_code=400, detail="User already exists")
+
+
+class UserNotFound(HTTPException):
+    def __init__(self) -> None:
+        super().__init__(status_code=404, detail="User not found")

@@ -1,4 +1,5 @@
 from .applications import FastAuth
-from .config import AuthConfig
 
-__all__ = ["AuthConfig", "FastAuth"]
+__version__ = "0.1.0"
+
+__all__ = ["FastAuth", "__version__"]
