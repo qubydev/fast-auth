@@ -1,0 +1,63 @@
+---
+title: "Sessions"
+description: "Use database sessions."
+---
+
+# Sessions
+
+fast-auth uses opaque database-backed session tokens.
+
+No localStorage is required.
+
+## Session creation
+
+Signup and login create a row in the `session` table.
+
+The response includes:
+
+```json
+{
+  "access_token": "session-token",
+  "token_type": "bearer",
+  "user": {
+    "id": "user-id",
+    "name": "Dev",
+    "email": "dev@example.com"
+  }
+}
+```
+
+The same token is also set as an HttpOnly cookie.
+
+## Browser apps
+
+Browser apps should rely on the cookie.
+
+```js
+await fetch("/auth/session", {
+  credentials: "include",
+});
+```
+
+## API clients
+
+API clients can use the bearer token.
+
+```bash
+curl http://127.0.0.1:8000/auth/session \
+  -H "Authorization: Bearer <access_token>"
+```
+
+## Current user
+
+```http
+GET /auth/session
+```
+
+Alias:
+
+```http
+GET /auth/me
+```
+
+Both routes read the cookie first, then fall back to the bearer token.

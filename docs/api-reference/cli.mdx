@@ -1,0 +1,52 @@
+# CLI
+
+The package installs one command:
+
+```bash
+fast-auth
+```
+
+## `fast-auth setup`
+
+Creates FastAuth database tables from a user config file.
+
+```bash
+fast-auth setup
+```
+
+Options:
+
+| Option | Description |
+| --- | --- |
+| `--config PATH`, `-c PATH` | Load a specific `auth.py` file. |
+| `--force`, `-f` | Drop and recreate FastAuth tables. |
+
+## Config discovery
+
+Without `--config`, the CLI looks for `auth.py` in:
+
+- `./auth.py`
+- `./app/auth.py`
+- `./lib/auth.py`
+- `./src/auth.py`
+- `./src/app/auth.py`
+- `./src/lib/auth.py`
+
+## Expected config shape
+
+```python
+from fast_auth import FastAuth
+
+auth = FastAuth(database="sqlite:///./app.db")
+```
+
+The config file must define an `auth` variable that is an instance of `fast_auth.FastAuth`.
+
+## Behavior
+
+- aborts if the config file is missing
+- aborts if `auth` is missing
+- aborts if `auth` is not a `FastAuth` instance
+- aborts if the database URL is missing
+- aborts if FastAuth tables already exist, unless `--force` is used
+- prints clean FastAuth setup errors without dumping internal traces

@@ -1,0 +1,52 @@
+# Configuration
+
+Config models live in `fast_auth.config`.
+
+## `FastAuthConfig`
+
+Validated runtime config created by `FastAuth`.
+
+```python
+class FastAuthConfig(BaseModel):
+    secret_key: str
+    database_url: str
+    base_path: str = "/auth"
+    access_token_expires_minutes: int = 60
+    token_algorithm: str = "HS256"
+    session_cookie_name: str = "fast_auth_session"
+    session_cookie_secure: bool = False
+    session_cookie_samesite: Literal["lax", "strict", "none"] = "lax"
+    session_cookie_domain: str | None = None
+    session_cookie_path: str = "/"
+    email_and_password: EmailAndPasswordConfig
+```
+
+## Validation
+
+- `secret_key` must not be empty.
+- `database_url` must not be empty.
+- `access_token_expires_minutes` must be greater than `0`.
+- `session_cookie_name` must not be empty.
+- `session_cookie_path` must start with `/`.
+- `session_cookie_samesite="none"` requires `session_cookie_secure=True`.
+
+## `EmailAndPasswordConfig`
+
+```python
+class EmailAndPasswordConfig(BaseModel):
+    enabled: bool = True
+```
+
+Email/password config controls whether email/password routes are mounted.
+
+## Environment
+
+`FastAuth` loads `.env` automatically.
+
+Secret key lookup order:
+
+1. explicit `secret_key=...`
+2. `FAST_AUTH_SECRET_KEY`
+3. `AUTH_SECRET`
+
+`BETTER_AUTH_SECRET` is intentionally not supported.

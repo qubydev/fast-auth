@@ -1,0 +1,93 @@
+# Exceptions
+
+Exceptions live in `fast_auth.exceptions`.
+
+All current exceptions inherit from FastAPI's `HTTPException`.
+
+## `InvalidCredentials`
+
+```python
+InvalidCredentials()
+```
+
+HTTP status:
+
+```text
+401
+```
+
+Response detail:
+
+```json
+{
+  "detail": "Invalid credentials"
+}
+```
+
+Used when login credentials or session auth are invalid.
+
+## `UserAlreadyExists`
+
+```python
+UserAlreadyExists()
+```
+
+HTTP status:
+
+```text
+400
+```
+
+Response detail:
+
+```json
+{
+  "detail": "User already exists"
+}
+```
+
+Used when signup receives an email that already exists.
+
+## `UserNotFound`
+
+```python
+UserNotFound()
+```
+
+HTTP status:
+
+```text
+404
+```
+
+Response detail:
+
+```json
+{
+  "detail": "User not found"
+}
+```
+
+Defined for user lookup flows.
+
+## `DatabaseNotSetup`
+
+```python
+DatabaseNotSetup()
+```
+
+HTTP status:
+
+```text
+500
+```
+
+Response detail:
+
+```json
+{
+  "detail": "Internal server error"
+}
+```
+
+Used when database tables are missing. The backend logger prints the actionable setup hint; the frontend receives a generic server error.

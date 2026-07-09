@@ -1,0 +1,58 @@
+# Security Helpers
+
+Security helpers live in `fast_auth.security`.
+
+## Password hashing
+
+Module:
+
+```python
+fast_auth.security.password
+```
+
+### `hash_password(password: str) -> str`
+
+Hashes a plaintext password using `pwdlib`.
+
+### `verify_password(password: str, hashed_password: str) -> bool`
+
+Verifies a plaintext password against a stored hash.
+
+## Token helpers
+
+Module:
+
+```python
+fast_auth.security.tokens
+```
+
+### `create_access_token(...) -> str`
+
+```python
+create_access_token(
+    subject: str,
+    secret_key: str,
+    algorithm: str,
+    expires_minutes: int,
+) -> str
+```
+
+Creates a JWT access token.
+
+### `decode_access_token(...) -> str`
+
+```python
+decode_access_token(
+    token: str,
+    secret_key: str,
+    algorithms: list[str],
+) -> str
+```
+
+Decodes a JWT access token and returns its subject.
+
+## Session note
+
+The default auth flow uses opaque database-backed session tokens, not JWT access tokens.
+
+The JWT helpers are available in the package, but the default routes use database sessions.

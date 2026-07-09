@@ -1,0 +1,54 @@
+---
+title: "Basic FastAPI"
+description: "Run the example app."
+---
+
+# Basic FastAPI Example
+
+The repo includes a working example in `examples/basic`.
+
+## From the project root
+
+```bash
+fast-auth setup --config examples/basic/auth.py --force
+uvicorn examples.basic.main:app --reload
+```
+
+## From inside `examples/basic`
+
+```bash
+fast-auth setup --config auth.py --force
+uvicorn main:app --reload
+```
+
+For the SQLite example, run setup and uvicorn from the same directory so both commands use the same `./app.db`.
+
+## Example auth config
+
+```python
+from fast_auth import FastAuth
+
+auth = FastAuth(
+    database="sqlite:///./app.db",
+    email_and_password={"enabled": True},
+)
+```
+
+## Example app
+
+```python
+from fastapi import FastAPI
+
+try:
+    from .auth import auth
+except ImportError:
+    from auth import auth
+
+app = FastAPI()
+app.include_router(auth.router)
+
+
+@app.get("/protected")
+async def protected(user=auth.user()):
+    return {"id": user.id, "name": user.name, "email": user.email}
+```

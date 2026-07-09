@@ -1,0 +1,151 @@
+# Routes
+
+Routes are created by `create_auth_router(auth)` and exposed as `auth.router`.
+
+Default base path:
+
+```text
+/auth
+```
+
+## Email/password signup
+
+```http
+POST /auth/sign-up/email
+```
+
+Alias:
+
+```http
+POST /auth/signup
+```
+
+Request:
+
+```json
+{
+  "name": "Dev",
+  "email": "dev@example.com",
+  "password": "secret123"
+}
+```
+
+Response:
+
+```json
+{
+  "access_token": "session-token",
+  "token_type": "bearer",
+  "user": {
+    "id": "user-id",
+    "name": "Dev",
+    "email": "dev@example.com"
+  }
+}
+```
+
+Side effects:
+
+- creates a `user`
+- creates a credential `account`
+- creates a `session`
+- sets an HttpOnly session cookie
+
+## Email/password login
+
+```http
+POST /auth/sign-in/email
+```
+
+Alias:
+
+```http
+POST /auth/login
+```
+
+Request:
+
+```json
+{
+  "email": "dev@example.com",
+  "password": "secret123"
+}
+```
+
+Response:
+
+```json
+{
+  "access_token": "session-token",
+  "token_type": "bearer",
+  "user": {
+    "id": "user-id",
+    "name": "Dev",
+    "email": "dev@example.com"
+  }
+}
+```
+
+Side effects:
+
+- creates a `session`
+- sets an HttpOnly session cookie
+
+## Sign out
+
+```http
+POST /auth/sign-out
+```
+
+Alias:
+
+```http
+POST /auth/logout
+```
+
+Request auth:
+
+- HttpOnly session cookie, or
+- `Authorization: Bearer <token>`
+
+Response:
+
+```json
+{
+  "success": true
+}
+```
+
+Side effects:
+
+- deletes the matching session if present
+- clears the session cookie
+
+Sign out is idempotent. It returns success even when no session token is present.
+
+## Current user
+
+```http
+GET /auth/session
+```
+
+Alias:
+
+```http
+GET /auth/me
+```
+
+Request auth:
+
+- HttpOnly session cookie, or
+- `Authorization: Bearer <token>`
+
+Response:
+
+```json
+{
+  "id": "user-id",
+  "name": "Dev",
+  "email": "dev@example.com"
+}
+```

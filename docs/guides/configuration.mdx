@@ -1,0 +1,100 @@
+---
+title: "Configuration"
+description: "Configure FastAuth for your app."
+---
+
+# Configuration
+
+Most apps start with only a database URL.
+
+```python
+from fast_auth import FastAuth
+
+auth = FastAuth(database="sqlite:///./app.db")
+```
+
+## Secret key
+
+fast-auth loads `.env` automatically.
+
+```env
+FAST_AUTH_SECRET_KEY=change-this-secret-for-local-development
+```
+
+You can also pass the secret directly:
+
+```python
+auth = FastAuth(
+    database="sqlite:///./app.db",
+    secret_key="change-this-secret-for-local-development",
+)
+```
+
+Secret lookup order:
+
+1. `secret_key=...`
+2. `FAST_AUTH_SECRET_KEY`
+3. `AUTH_SECRET`
+
+## Base path
+
+The default route base path is `/auth`.
+
+```python
+auth = FastAuth(
+    database="sqlite:///./app.db",
+    base_path="/api/auth",
+)
+```
+
+This changes routes from `/auth/sign-in/email` to `/api/auth/sign-in/email`.
+
+## Email and password
+
+Email/password auth is enabled by default.
+
+```python
+auth = FastAuth(
+    database="sqlite:///./app.db",
+    email_and_password={"enabled": True},
+)
+```
+
+Disable it:
+
+```python
+auth = FastAuth(
+    database="sqlite:///./app.db",
+    email_and_password={"enabled": False},
+)
+```
+
+## Session cookies
+
+By default, fast-auth sets an HttpOnly cookie named `fast_auth_session`.
+
+```python
+auth = FastAuth(
+    database="sqlite:///./app.db",
+    session_cookie_name="my_app_session",
+    session_cookie_secure=True,
+    session_cookie_samesite="lax",
+    session_cookie_domain=None,
+    session_cookie_path="/",
+)
+```
+
+Use `session_cookie_secure=True` in production when your app is served over HTTPS.
+
+`session_cookie_samesite="none"` requires `session_cookie_secure=True`.
+
+## Session lifetime
+
+```python
+auth = FastAuth(
+    database="sqlite:///./app.db",
+    access_token_expires_minutes=60,
+)
+```
+
+This controls how long database-backed session tokens remain valid.

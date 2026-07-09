@@ -1,0 +1,101 @@
+# Adapters
+
+Adapters are responsible for persistence.
+
+fast-auth ships one storage adapter:
+
+```python
+from fast_auth.adapters import SQLAlchemyAuthAdapter
+```
+
+## `SQLAlchemyAuthAdapter`
+
+```python
+SQLAlchemyAuthAdapter(database_url: str)
+```
+
+The adapter uses SQLAlchemy async engines and supports:
+
+- SQLite through `aiosqlite`
+- PostgreSQL/Neon/Supabase through `asyncpg`
+- MySQL/MariaDB through `asyncmy`
+
+## Methods
+
+### `setup_database(force: bool = False) -> list[str]`
+
+Creates FastAuth tables.
+
+If any FastAuth table already exists:
+
+- aborts by default
+- drops and recreates FastAuth tables when `force=True`
+
+Returns the created table names.
+
+### `create_user(data) -> AuthUser`
+
+Creates:
+
+- a user row
+- a credential account row with a hashed password
+
+Raises `UserAlreadyExists` if the email already exists.
+
+### `login_user(data, config) -> dict`
+
+Verifies credentials and creates a session.
+
+Returns:
+
+```python
+{
+    "access_token": token,
+    "token_type": "bearer",
+    "user": user,
+}
+```
+
+### `create_session(user_id: str, expires_minutes: int) -> str`
+
+Creates a session row and returns the session token.
+
+### `get_user_by_session_token(token: str) -> AuthUser | None`
+
+Returns the user for a valid, unexpired session token.
+
+### `delete_session(token: str) -> None`
+
+Deletes a session row by token.
+
+Used by sign out.
+
+### `get_user_by_id(user_id: str) -> AuthUser | None`
+
+Fetches a user by id.
+
+### `get_user_by_email(email: str) -> AuthUser | None`
+
+Fetches a user by normalized email.
+
+### `get_credential_password(user_id: str) -> str | None`
+
+Fetches the hashed credential password for a user.
+
+## `AuthUser`
+
+Dataclass returned by adapter read methods.
+
+```python
+@dataclass
+class AuthUser:
+    id: str
+    name: str
+    email: str
+    email_verified: bool
+    image: str | None
+    created_at: datetime
+    updated_at: datetime
+```
+
+Route dependencies return this object internally.

@@ -1,0 +1,78 @@
+# Database Schema
+
+Schema definitions live in `fast_auth.db`.
+
+fast-auth creates four auth tables:
+
+- `user`
+- `session`
+- `account`
+- `verification`
+
+## `user`
+
+Stores user profile data.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| `id` | `String` | Primary key. |
+| `name` | `String` | Required. |
+| `email` | `String` | Required, unique, indexed. |
+| `email_verified` | `Boolean` | Required, defaults to `False`. |
+| `image` | `String` | Optional. |
+| `created_at` | `DateTime(timezone=True)` | Required, server default. |
+| `updated_at` | `DateTime(timezone=True)` | Required, server default. |
+
+## `session`
+
+Stores active sessions.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| `id` | `String` | Primary key. |
+| `user_id` | `String` | Required, indexed, foreign key to `user.id`. |
+| `token` | `String` | Required, unique. |
+| `expires_at` | `DateTime(timezone=True)` | Required. |
+| `created_at` | `DateTime(timezone=True)` | Required, server default. |
+| `updated_at` | `DateTime(timezone=True)` | Required, server default. |
+
+## `account`
+
+Stores provider accounts.
+
+Credential accounts use this table.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| `id` | `String` | Primary key. |
+| `user_id` | `String` | Required, indexed, foreign key to `user.id`. |
+| `provider_id` | `String` | Required. Email/password value: `credential`. |
+| `account_id` | `String` | Required. Email/password value: user id. |
+| `password` | `String` | Hashed credential password. |
+| `created_at` | `DateTime(timezone=True)` | Required, server default. |
+| `updated_at` | `DateTime(timezone=True)` | Required, server default. |
+
+## `verification`
+
+Stores verification values.
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| `id` | `String` | Primary key. |
+| `identifier` | `String` | Required, indexed. |
+| `value` | `Text` | Required. |
+| `expires_at` | `DateTime(timezone=True)` | Required. |
+| `created_at` | `DateTime(timezone=True)` | Required, server default. |
+| `updated_at` | `DateTime(timezone=True)` | Required, server default. |
+
+## Exported schema values
+
+```python
+metadata
+user
+session
+account
+verification
+tables
+table_names
+```

@@ -1,0 +1,54 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "fast-auth",
+  "colors": {
+    "primary": "#12b89f",
+    "light": "#ffd84d",
+    "dark": "#0f172a"
+  },
+  "logo": {
+    "light": "/images/logo.png",
+    "dark": "/images/logo.png"
+  },
+  "favicon": "/images/logo.png",
+  "navigation": {
+    "groups": [
+      {
+        "group": "Start",
+        "pages": ["introduction", "quickstart", "installation"]
+      },
+      {
+        "group": "Guides",
+        "pages": [
+          "guides/configuration",
+          "guides/database",
+          "guides/email-password",
+          "guides/sessions",
+          "guides/logout",
+          "guides/protect-routes"
+        ]
+      },
+      {
+        "group": "Examples",
+        "pages": ["examples/basic-fastapi"]
+      },
+      {
+        "group": "API Reference",
+        "pages": [
+          "api-reference/index",
+          "api-reference/fast-auth",
+          "api-reference/configuration",
+          "api-reference/routes",
+          "api-reference/schemas",
+          "api-reference/adapters",
+          "api-reference/cli",
+          "api-reference/database-schema",
+          "api-reference/exceptions",
+          "api-reference/security",
+          "api-reference/internals"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,73 @@
+# Schemas
+
+Schemas live in `fast_auth.schemas`.
+
+## `SignupInput`
+
+Request body for signup routes.
+
+```python
+class SignupInput(BaseModel):
+    name: str = Field(min_length=1)
+    email: EmailStr
+    password: str = Field(min_length=8)
+```
+
+Used by:
+
+- `POST /auth/sign-up/email`
+- `POST /auth/signup`
+
+## `LoginInput`
+
+Request body for login routes.
+
+```python
+class LoginInput(BaseModel):
+    email: EmailStr
+    password: str = Field(min_length=1)
+```
+
+Used by:
+
+- `POST /auth/sign-in/email`
+- `POST /auth/login`
+
+## `UserOutput`
+
+Public user response shape.
+
+```python
+class UserOutput(BaseModel):
+    id: str
+    name: str
+    email: EmailStr
+```
+
+Used by:
+
+- `GET /auth/session`
+- `GET /auth/me`
+- nested inside `TokenOutput`
+
+## `TokenOutput`
+
+Response shape for successful signup/login.
+
+```python
+class TokenOutput(BaseModel):
+    access_token: str
+    token_type: str = "bearer"
+    user: UserOutput
+```
+
+The same token is also stored server-side in the `session` table and sent as an HttpOnly cookie.
+
+## `SuccessOutput`
+
+Response shape for successful sign out.
+
+```python
+class SuccessOutput(BaseModel):
+    success: bool
+```

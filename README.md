@@ -135,4 +135,4 @@ Keep `setup` and `uvicorn` in the same working directory when using the example 
 
 ## Reference
 
-See [docs/index.md](docs/index.md).
+See [docs/api-reference/index.md](docs/api-reference/index.md).

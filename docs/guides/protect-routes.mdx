@@ -1,0 +1,48 @@
+---
+title: "Protect Routes"
+description: "Protect FastAPI routes."
+---
+
+# Protect Routes
+
+Use `auth.user()` as a FastAPI dependency.
+
+```python
+from fastapi import FastAPI
+from auth import auth
+
+app = FastAPI()
+app.include_router(auth.router)
+
+
+@app.get("/protected")
+async def protected(user=auth.user()):
+    return {
+        "id": user.id,
+        "name": user.name,
+        "email": user.email,
+    }
+```
+
+## Auth lookup order
+
+The dependency checks:
+
+1. the configured HttpOnly session cookie
+2. `Authorization: Bearer <token>`
+
+If no valid session exists, the route returns `401`.
+
+## Returned user
+
+The returned user includes:
+
+```python
+user.id
+user.name
+user.email
+user.email_verified
+user.image
+user.created_at
+user.updated_at
+```

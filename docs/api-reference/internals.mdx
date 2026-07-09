@@ -1,0 +1,67 @@
+# Internal Helpers
+
+These modules support the public API. Prefer importing from documented public entrypoints unless you are extending fast-auth itself.
+
+## `fast_auth.database`
+
+Database URL helpers.
+
+### `normalize_database_url(database_url: str) -> str`
+
+Normalizes common SQLAlchemy URLs to async driver URLs:
+
+- `sqlite://` -> `sqlite+aiosqlite://`
+- `postgres://` -> `postgresql+asyncpg://`
+- `postgresql://` -> `postgresql+asyncpg://`
+- `mysql://` -> `mysql+asyncmy://`
+- `mariadb://` -> `mariadb+asyncmy://`
+
+### `database_install_hint(database_url: str) -> str | None`
+
+Returns the matching install hint for optional database drivers.
+
+Examples:
+
+- `postgresql+asyncpg://...` -> `pip install fast-auth[postgres]`
+- `mysql+asyncmy://...` -> `pip install fast-auth[mysql]`
+
+## `fast_auth.dependencies`
+
+Dependency factory used by `FastAuth.user()`.
+
+### `get_current_user_factory(auth)`
+
+Returns a FastAPI dependency that:
+
+1. reads the configured session cookie
+2. falls back to `Authorization: Bearer <token>`
+3. loads the user through `auth.adapter.get_user_by_session_token`
+4. raises `401` when auth is missing or invalid
+
+## `fast_auth.routing`
+
+Route factory and cookie helpers.
+
+### `create_auth_router(auth) -> APIRouter`
+
+Builds all auth routes for a `FastAuth` instance.
+
+### `set_session_cookie(auth, response, token) -> None`
+
+Sets the configured HttpOnly session cookie.
+
+### `clear_session_cookie(auth, response) -> None`
+
+Deletes the configured session cookie.
+
+## `fast_auth.cli.main`
+
+CLI implementation details.
+
+### `find_auth_config() -> Path | None`
+
+Finds an `auth.py` file in supported default locations.
+
+### `load_auth(config_path: Path)`
+
+Imports the user config file and returns its `auth` object.

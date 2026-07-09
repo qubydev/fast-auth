@@ -1,0 +1,50 @@
+---
+title: "Logout"
+description: "Sign out users."
+---
+
+# Logout
+
+Use `POST /auth/sign-out` to log out.
+
+```http
+POST /auth/sign-out
+```
+
+Alias:
+
+```http
+POST /auth/logout
+```
+
+## Browser logout
+
+```js
+await fetch("/auth/sign-out", {
+  method: "POST",
+  credentials: "include",
+});
+
+window.location.href = "/login";
+```
+
+fast-auth's built-in flow does not store auth state in localStorage, so there is no localStorage cleanup.
+
+## What logout does
+
+Logout:
+
+- reads the session cookie or bearer token
+- deletes the matching session from the database
+- clears the session cookie
+- returns success even if no session exists
+
+Response:
+
+```json
+{
+  "success": true
+}
+```
+
+Logout is idempotent by design.
