@@ -7,7 +7,7 @@ description: "Protect FastAPI routes."
 
 Use `auth.user()` as a FastAPI dependency.
 
-```python
+```python title="main.py"
 from fastapi import FastAPI
 from auth import auth
 
@@ -37,7 +37,7 @@ If no valid session exists, the route returns `401`.
 
 The returned user includes:
 
-```python
+```python title="User object"
 user.id
 user.name
 user.email

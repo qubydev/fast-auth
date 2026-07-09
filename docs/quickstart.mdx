@@ -4,25 +4,23 @@ description: "Add auth to FastAPI."
 ---
 
 export const SecretGenerator = () => {
+  const [secret, setSecret] = useState("FAST_AUTH_SECRET_KEY=");
+
   const generateSecret = async () => {
     const bytes = new Uint8Array(32);
     crypto.getRandomValues(bytes);
     const value =
       "FAST_AUTH_SECRET_KEY=" + btoa(String.fromCharCode(...bytes));
-    const codeBlocks = Array.from(document.querySelectorAll("pre code"));
-    const secretBlock = codeBlocks.find((block) =>
-      block.textContent.trim().startsWith("FAST_AUTH_SECRET_KEY=")
-    );
 
-    if (secretBlock) {
-      secretBlock.textContent = value;
-    }
-
+    setSecret(value);
     await navigator.clipboard.writeText(value);
   };
 
   return (
     <div className="not-prose my-4">
+      <CodeBlock language="env" filename=".env">
+        {secret}
+      </CodeBlock>
       <button
         type="button"
         className="inline-flex items-center rounded-lg bg-primary px-3.5 py-2 text-sm font-semibold text-white transition hover:opacity-90"
@@ -40,7 +38,7 @@ Set up email/password auth with SQLite, database sessions, and a protected route
 
 ## Install
 
-```bash
+```bash title="Terminal"
 pip install fast-auth
 ```
 
@@ -50,15 +48,11 @@ Create `.env` next to your `auth.py`.
 
 Click the button to generate and copy a secret.
 
-```env
-FAST_AUTH_SECRET_KEY=
-```
-
 <SecretGenerator />
 
 ## Create `auth.py`
 
-```python
+```python title="auth.py"
 from fast_auth import FastAuth
 
 auth = FastAuth(
@@ -69,19 +63,19 @@ auth = FastAuth(
 
 ## Create the tables
 
-```bash
+```bash title="Terminal"
 fast-auth setup
 ```
 
 If your config file is somewhere else, pass it explicitly:
 
-```bash
+```bash title="Terminal"
 fast-auth setup --config path/to/auth.py
 ```
 
 ## Mount the router
 
-```python
+```python title="main.py"
 from fastapi import FastAPI
 from auth import auth
 
@@ -96,7 +90,7 @@ async def protected(user=auth.user()):
 
 ## Sign up
 
-```bash
+```bash title="Sign up"
 curl -X POST http://127.0.0.1:8000/auth/sign-up/email \
   -H "Content-Type: application/json" \
   -d '{"name":"Dev","email":"dev@example.com","password":"secret123"}'
@@ -106,7 +100,7 @@ The response returns a token and sets an HttpOnly session cookie.
 
 ## Check the session
 
-```bash
+```bash title="Check session"
 curl http://127.0.0.1:8000/auth/session \
   -H "Authorization: Bearer <access_token>"
 ```

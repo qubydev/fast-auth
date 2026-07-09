@@ -1,27 +1,23 @@
 ---
 title: "Introduction"
-description: "Auth for FastAPI."
+description: "Fast auth primitives for FastAPI applications."
 ---
 
-# fast-auth
+fast-auth gives FastAPI apps a simple way to add authentication without building the same routes, sessions, and database setup from scratch.
 
-Auth for FastAPI.
-
-Set up email/password auth, database sessions, and protected routes without wiring the same boilerplate every time.
-
-Start with the guide path. Use the API reference when you need exact component details.
+Start with the quickstart, then use the guides for common flows and the API reference for exact component details.
 
 <CardGroup cols={2}>
   <Card title="Quickstart" icon="rocket" href="/quickstart">
-    Install fast-auth, create tables, and mount routes.
+    Get a working FastAPI auth setup.
+  </Card>
+  <Card title="Guides" icon="book-open" href="/guides/configuration">
+    Configure auth, databases, sessions, logout, and protected routes.
   </Card>
   <Card title="API Reference" icon="code" href="/api-reference">
-    Exact components, routes, schemas, adapters, and helpers.
+    Exact components, route contracts, schemas, and adapters.
   </Card>
-  <Card title="Database" icon="database" href="/guides/database">
-    SQLite, PostgreSQL, Neon, Supabase, MySQL, and MariaDB.
-  </Card>
-  <Card title="Sessions" icon="cookie" href="/guides/sessions">
-    HttpOnly cookies, bearer tokens, and protected routes.
+  <Card title="Example App" icon="terminal" href="/examples/basic-fastapi">
+    Run the included FastAPI example locally.
   </Card>
 </CardGroup>

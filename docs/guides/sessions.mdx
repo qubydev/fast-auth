@@ -15,7 +15,7 @@ Signup and login create a row in the `session` table.
 
 The response includes:
 
-```json
+```json title="Response"
 {
   "access_token": "session-token",
   "token_type": "bearer",
@@ -33,7 +33,7 @@ The same token is also set as an HttpOnly cookie.
 
 Browser apps should rely on the cookie.
 
-```js
+```js title="Browser"
 await fetch("/auth/session", {
   credentials: "include",
 });
@@ -43,20 +43,20 @@ await fetch("/auth/session", {
 
 API clients can use the bearer token.
 
-```bash
+```bash title="API client"
 curl http://127.0.0.1:8000/auth/session \
   -H "Authorization: Bearer <access_token>"
 ```
 
 ## Current user
 
-```http
+```http title="Session"
 GET /auth/session
 ```
 
 Alias:
 
-```http
+```http title="Alias"
 GET /auth/me
 ```
 

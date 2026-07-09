@@ -6,7 +6,7 @@ Config models live in `fast_auth.config`.
 
 Validated runtime config created by `FastAuth`.
 
-```python
+```python title="Python"
 class FastAuthConfig(BaseModel):
     secret_key: str
     database_url: str
@@ -32,7 +32,7 @@ class FastAuthConfig(BaseModel):
 
 ## `EmailAndPasswordConfig`
 
-```python
+```python title="Python"
 class EmailAndPasswordConfig(BaseModel):
     enabled: bool = True
 ```

@@ -2,13 +2,13 @@
 
 Main entrypoint:
 
-```python
+```python title="Python"
 from fast_auth import FastAuth
 ```
 
 ## Constructor
 
-```python
+```python title="Python"
 FastAuth(
     database: str,
     secret_key: str | None = None,
@@ -59,7 +59,7 @@ Returns a FastAPI dependency that resolves the current authenticated user from:
 
 Example:
 
-```python
+```python title="Python"
 @app.get("/protected")
 async def protected(user=auth.user()):
     return {"id": user.id, "name": user.name, "email": user.email}
@@ -69,13 +69,13 @@ async def protected(user=auth.user()):
 
 Includes `auth.router` on a FastAPI app.
 
-```python
+```python title="Python"
 app = FastAPI()
 auth.mount(app)
 ```
 
 Equivalent to:
 
-```python
+```python title="Python"
 app.include_router(auth.router)
 ```

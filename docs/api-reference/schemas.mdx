@@ -6,7 +6,7 @@ Schemas live in `fast_auth.schemas`.
 
 Request body for signup routes.
 
-```python
+```python title="Python"
 class SignupInput(BaseModel):
     name: str = Field(min_length=1)
     email: EmailStr
@@ -22,7 +22,7 @@ Used by:
 
 Request body for login routes.
 
-```python
+```python title="Python"
 class LoginInput(BaseModel):
     email: EmailStr
     password: str = Field(min_length=1)
@@ -37,7 +37,7 @@ Used by:
 
 Public user response shape.
 
-```python
+```python title="Python"
 class UserOutput(BaseModel):
     id: str
     name: str
@@ -54,7 +54,7 @@ Used by:
 
 Response shape for successful signup/login.
 
-```python
+```python title="Python"
 class TokenOutput(BaseModel):
     access_token: str
     token_type: str = "bearer"
@@ -67,7 +67,7 @@ The same token is also stored server-side in the `session` table and sent as an 
 
 Response shape for successful sign out.
 
-```python
+```python title="Python"
 class SuccessOutput(BaseModel):
     success: bool
 ```

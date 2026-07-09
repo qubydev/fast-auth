@@ -6,19 +6,19 @@ All current exceptions inherit from FastAPI's `HTTPException`.
 
 ## `InvalidCredentials`
 
-```python
+```python title="Python"
 InvalidCredentials()
 ```
 
 HTTP status:
 
-```text
+```text title="Output"
 401
 ```
 
 Response detail:
 
-```json
+```json title="JSON"
 {
   "detail": "Invalid credentials"
 }
@@ -28,19 +28,19 @@ Used when login credentials or session auth are invalid.
 
 ## `UserAlreadyExists`
 
-```python
+```python title="Python"
 UserAlreadyExists()
 ```
 
 HTTP status:
 
-```text
+```text title="Output"
 400
 ```
 
 Response detail:
 
-```json
+```json title="JSON"
 {
   "detail": "User already exists"
 }
@@ -50,19 +50,19 @@ Used when signup receives an email that already exists.
 
 ## `UserNotFound`
 
-```python
+```python title="Python"
 UserNotFound()
 ```
 
 HTTP status:
 
-```text
+```text title="Output"
 404
 ```
 
 Response detail:
 
-```json
+```json title="JSON"
 {
   "detail": "User not found"
 }
@@ -72,19 +72,19 @@ Defined for user lookup flows.
 
 ## `DatabaseNotSetup`
 
-```python
+```python title="Python"
 DatabaseNotSetup()
 ```
 
 HTTP status:
 
-```text
+```text title="Output"
 500
 ```
 
 Response detail:
 
-```json
+```json title="JSON"
 {
   "detail": "Internal server error"
 }

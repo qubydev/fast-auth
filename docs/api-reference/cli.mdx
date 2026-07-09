@@ -2,7 +2,7 @@
 
 The package installs one command:
 
-```bash
+```bash title="Terminal"
 fast-auth
 ```
 
@@ -10,7 +10,7 @@ fast-auth
 
 Creates FastAuth database tables from a user config file.
 
-```bash
+```bash title="Terminal"
 fast-auth setup
 ```
 
@@ -34,7 +34,7 @@ Without `--config`, the CLI looks for `auth.py` in:
 
 ## Expected config shape
 
-```python
+```python title="Python"
 from fast_auth import FastAuth
 
 auth = FastAuth(database="sqlite:///./app.db")

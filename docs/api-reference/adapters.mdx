@@ -4,13 +4,13 @@ Adapters are responsible for persistence.
 
 fast-auth ships one storage adapter:
 
-```python
+```python title="Python"
 from fast_auth.adapters import SQLAlchemyAuthAdapter
 ```
 
 ## `SQLAlchemyAuthAdapter`
 
-```python
+```python title="Python"
 SQLAlchemyAuthAdapter(database_url: str)
 ```
 
@@ -48,7 +48,7 @@ Verifies credentials and creates a session.
 
 Returns:
 
-```python
+```python title="Python"
 {
     "access_token": token,
     "token_type": "bearer",
@@ -86,7 +86,7 @@ Fetches the hashed credential password for a user.
 
 Dataclass returned by adapter read methods.
 
-```python
+```python title="Python"
 @dataclass
 class AuthUser:
     id: str

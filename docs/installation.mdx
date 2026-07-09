@@ -9,7 +9,7 @@ description: "Install fast-auth."
 
 Includes SQLite support.
 
-```bash
+```bash title="SQLite"
 pip install fast-auth
 ```
 
@@ -17,13 +17,13 @@ pip install fast-auth
 
 Neon and Supabase use normal PostgreSQL connection strings.
 
-```bash
+```bash title="PostgreSQL"
 pip install "fast-auth[postgres]"
 ```
 
 Both forms work:
 
-```python
+```python title="auth.py"
 auth = FastAuth(database="postgresql://user:pass@host/db")
 auth = FastAuth(database="postgresql+asyncpg://user:pass@host/db")
 ```
@@ -32,20 +32,20 @@ fast-auth normalizes `postgresql://` to `postgresql+asyncpg://` internally.
 
 ## MySQL, MariaDB
 
-```bash
+```bash title="MySQL"
 pip install "fast-auth[mysql]"
 ```
 
 Both forms work:
 
-```python
+```python title="auth.py"
 auth = FastAuth(database="mysql://user:pass@host/db")
 auth = FastAuth(database="mysql+asyncmy://user:pass@host/db")
 ```
 
 ## Install everything
 
-```bash
+```bash title="All drivers"
 pip install "fast-auth[all]"
 ```
 
@@ -53,7 +53,7 @@ pip install "fast-auth[all]"
 
 If a production database driver is missing, fast-auth prints an install hint:
 
-```text
+```text title="Output"
 FastAuth could not load the database driver for postgresql+asyncpg://...
 Install the database driver with `pip install fast-auth[postgres]`.
 ```

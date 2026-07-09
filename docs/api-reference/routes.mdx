@@ -4,25 +4,25 @@ Routes are created by `create_auth_router(auth)` and exposed as `auth.router`.
 
 Default base path:
 
-```text
+```text title="Output"
 /auth
 ```
 
 ## Email/password signup
 
-```http
+```http title="HTTP"
 POST /auth/sign-up/email
 ```
 
 Alias:
 
-```http
+```http title="HTTP"
 POST /auth/signup
 ```
 
 Request:
 
-```json
+```json title="JSON"
 {
   "name": "Dev",
   "email": "dev@example.com",
@@ -32,7 +32,7 @@ Request:
 
 Response:
 
-```json
+```json title="JSON"
 {
   "access_token": "session-token",
   "token_type": "bearer",
@@ -53,19 +53,19 @@ Side effects:
 
 ## Email/password login
 
-```http
+```http title="HTTP"
 POST /auth/sign-in/email
 ```
 
 Alias:
 
-```http
+```http title="HTTP"
 POST /auth/login
 ```
 
 Request:
 
-```json
+```json title="JSON"
 {
   "email": "dev@example.com",
   "password": "secret123"
@@ -74,7 +74,7 @@ Request:
 
 Response:
 
-```json
+```json title="JSON"
 {
   "access_token": "session-token",
   "token_type": "bearer",
@@ -93,13 +93,13 @@ Side effects:
 
 ## Sign out
 
-```http
+```http title="HTTP"
 POST /auth/sign-out
 ```
 
 Alias:
 
-```http
+```http title="HTTP"
 POST /auth/logout
 ```
 
@@ -110,7 +110,7 @@ Request auth:
 
 Response:
 
-```json
+```json title="JSON"
 {
   "success": true
 }
@@ -125,13 +125,13 @@ Sign out is idempotent. It returns success even when no session token is present
 
 ## Current user
 
-```http
+```http title="HTTP"
 GET /auth/session
 ```
 
 Alias:
 
-```http
+```http title="HTTP"
 GET /auth/me
 ```
 
@@ -142,7 +142,7 @@ Request auth:
 
 Response:
 
-```json
+```json title="JSON"
 {
   "id": "user-id",
   "name": "Dev",

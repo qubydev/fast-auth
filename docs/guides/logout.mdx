@@ -7,19 +7,19 @@ description: "Sign out users."
 
 Use `POST /auth/sign-out` to log out.
 
-```http
+```http title="Sign out"
 POST /auth/sign-out
 ```
 
 Alias:
 
-```http
+```http title="Alias"
 POST /auth/logout
 ```
 
 ## Browser logout
 
-```js
+```js title="Browser"
 await fetch("/auth/sign-out", {
   method: "POST",
   credentials: "include",
@@ -41,7 +41,7 @@ Logout:
 
 Response:
 
-```json
+```json title="Response"
 {
   "success": true
 }

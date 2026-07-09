@@ -31,13 +31,13 @@ fast-auth normalizes common SQLAlchemy URLs to async driver URLs:
 
 ## Create tables
 
-```bash
+```bash title="Terminal"
 fast-auth setup
 ```
 
 With an explicit config path:
 
-```bash
+```bash title="Custom config"
 fast-auth setup --config examples/basic/auth.py
 ```
 
@@ -47,14 +47,14 @@ Setup is intentionally conservative.
 
 If any FastAuth table already exists, setup aborts:
 
-```text
+```text title="Output"
 FastAuth table(s) already exist: user, session.
 Delete them first, or run setup with --force.
 ```
 
 To drop and recreate FastAuth tables:
 
-```bash
+```bash title="Force setup"
 fast-auth setup --force
 ```
 
@@ -62,7 +62,7 @@ fast-auth setup --force
 
 For relative SQLite URLs like this:
 
-```python
+```python title="auth.py"
 auth = FastAuth(database="sqlite:///./app.db")
 ```
 
