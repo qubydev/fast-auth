@@ -27,6 +27,8 @@ Attributes:
 - `auth.config`: validated `FastAuthConfig`.
 - `auth.adapter`: current database adapter.
 
+`database` accepts SQLite, PostgreSQL, and MySQL/MariaDB SQLAlchemy URLs. Common sync-looking URLs are normalized to async drivers internally, for example `postgresql://...` becomes `postgresql+asyncpg://...`.
+
 Methods:
 
 - `auth.user()`: returns a FastAPI dependency that resolves the current authenticated user.

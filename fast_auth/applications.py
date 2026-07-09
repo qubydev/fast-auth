@@ -7,6 +7,7 @@ from fastapi import Depends, FastAPI
 
 from .adapters.sqlalchemy import SQLAlchemyAuthAdapter
 from .config import EmailAndPasswordConfig, FastAuthConfig
+from .database import normalize_database_url
 from .dependencies import get_current_user_factory
 from .routing import create_auth_router
 
@@ -23,16 +24,17 @@ class FastAuth:
     ) -> None:
         self._load_env()
         resolved_secret_key = secret_key or self._get_secret_key_from_env()
+        resolved_database = normalize_database_url(database)
         self.config = FastAuthConfig(
             secret_key=resolved_secret_key,
-            database_url=database,
+            database_url=resolved_database,
             base_path=base_path,
             access_token_expires_minutes=access_token_expires_minutes,
             email_and_password=self._build_email_and_password_config(
                 email_and_password
             ),
         )
-        self.adapter = adapter or SQLAlchemyAuthAdapter(database)
+        self.adapter = adapter or SQLAlchemyAuthAdapter(resolved_database)
         self.router = create_auth_router(self)
 
     def user(self):

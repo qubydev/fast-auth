@@ -23,6 +23,18 @@ dependencies = [
     "uvicorn>=0.30.0",
 ]
 
+[project.optional-dependencies]
+postgres = [
+    "asyncpg>=0.29.0",
+]
+mysql = [
+    "asyncmy>=0.2.9",
+]
+all = [
+    "asyncpg>=0.29.0",
+    "asyncmy>=0.2.9",
+]
+
 [project.scripts]
 fast-auth = "fast_auth.cli.main:main"
 

@@ -5,10 +5,11 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 
 from sqlalchemy import delete, insert, inspect, select
-from sqlalchemy.exc import OperationalError
+from sqlalchemy.exc import NoSuchModuleError, OperationalError
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
 from fast_auth import db
+from fast_auth.database import database_install_hint
 from fast_auth.exceptions import DatabaseNotSetup, InvalidCredentials, UserAlreadyExists
 from fast_auth.security.password import hash_password, verify_password
 
@@ -29,7 +30,15 @@ class AuthUser:
 class SQLAlchemyAuthAdapter:
     def __init__(self, database_url: str) -> None:
         self.database_url = database_url
-        self.engine = create_async_engine(database_url)
+        try:
+            self.engine = create_async_engine(database_url)
+        except (ImportError, ModuleNotFoundError, NoSuchModuleError) as exc:
+            hint = database_install_hint(database_url)
+            message = f"FastAuth could not load the database driver for {database_url}."
+            if hint is not None:
+                message = f"{message} {hint}"
+            raise RuntimeError(message) from exc
+
         self.session_factory = async_sessionmaker(self.engine, expire_on_commit=False)
 
     async def setup_database(self, force: bool = False) -> list[str]:

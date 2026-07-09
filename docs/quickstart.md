@@ -6,6 +6,13 @@ Install:
 pip install fast-auth
 ```
 
+Default install supports SQLite. Install a database driver extra for production databases:
+
+```bash
+pip install "fast-auth[postgres]"
+pip install "fast-auth[mysql]"
+```
+
 Create `auth.py`:
 
 Create `.env` next to `auth.py`:
@@ -18,7 +25,7 @@ FAST_AUTH_SECRET_KEY=change-this-secret-for-local-development
 from fast_auth import FastAuth
 
 auth = FastAuth(
-    database="sqlite+aiosqlite:///./app.db",
+    database="sqlite:///./app.db",
     email_and_password={
         "enabled": True,
     },
@@ -60,4 +67,4 @@ fast-auth setup --config auth.py
 uvicorn main:app --reload
 ```
 
-For SQLite URLs like `sqlite+aiosqlite:///./app.db`, run `setup` and `uvicorn` from the same directory so they use the same database file.
+For SQLite URLs like `sqlite:///./app.db`, run `setup` and `uvicorn` from the same directory so they use the same database file.

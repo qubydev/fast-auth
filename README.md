@@ -10,6 +10,20 @@ fast-auth is experimental. The MVP supports email/password signup, email/passwor
 pip install fast-auth
 ```
 
+Default install supports SQLite. For production databases, install the matching driver extra:
+
+```bash
+pip install "fast-auth[postgres]"
+pip install "fast-auth[mysql]"
+pip install "fast-auth[all]"
+```
+
+Supported MVP database targets:
+
+- SQLite: `sqlite:///./app.db` or `sqlite+aiosqlite:///./app.db`
+- PostgreSQL, Neon, Supabase Postgres: `postgresql://...` or `postgresql+asyncpg://...`
+- MySQL/MariaDB: `mysql://...` or `mysql+asyncmy://...`
+
 ## Create `auth.py`
 
 Create `.env` next to `auth.py`:
@@ -22,7 +36,7 @@ FAST_AUTH_SECRET_KEY=change-this-secret-for-local-development
 from fast_auth import FastAuth
 
 auth = FastAuth(
-    database="sqlite+aiosqlite:///./app.db",
+    database="sqlite:///./app.db",
     email_and_password={
         "enabled": True,
     },
