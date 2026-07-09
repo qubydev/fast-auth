@@ -1,6 +1,12 @@
+import inspect
+import os
+from pathlib import Path
+
+from dotenv import load_dotenv
 from fastapi import Depends, FastAPI
 
-from .config import FastAuthConfig
+from .adapters.sqlalchemy import SQLAlchemyAuthAdapter
+from .config import EmailAndPasswordConfig, FastAuthConfig
 from .dependencies import get_current_user_factory
 from .routing import create_auth_router
 
@@ -8,15 +14,25 @@ from .routing import create_auth_router
 class FastAuth:
     def __init__(
         self,
-        secret_key: str,
-        adapter,
+        database: str,
+        secret_key: str | None = None,
+        adapter=None,
+        base_path: str = "/auth",
         access_token_expires_minutes: int = 60,
+        email_and_password: bool | dict | EmailAndPasswordConfig = True,
     ) -> None:
+        self._load_env()
+        resolved_secret_key = secret_key or self._get_secret_key_from_env()
         self.config = FastAuthConfig(
-            secret_key=secret_key,
+            secret_key=resolved_secret_key,
+            database_url=database,
+            base_path=base_path,
             access_token_expires_minutes=access_token_expires_minutes,
+            email_and_password=self._build_email_and_password_config(
+                email_and_password
+            ),
         )
-        self.adapter = adapter
+        self.adapter = adapter or SQLAlchemyAuthAdapter(database)
         self.router = create_auth_router(self)
 
     def user(self):
@@ -24,3 +40,38 @@ class FastAuth:
 
     def mount(self, app: FastAPI) -> None:
         app.include_router(self.router)
+
+    def _build_email_and_password_config(
+        self,
+        config: bool | dict | EmailAndPasswordConfig,
+    ) -> EmailAndPasswordConfig:
+        if isinstance(config, EmailAndPasswordConfig):
+            return config
+
+        if isinstance(config, bool):
+            return EmailAndPasswordConfig(enabled=config)
+
+        return EmailAndPasswordConfig.model_validate(config)
+
+    def _get_secret_key_from_env(self) -> str:
+        secret_key = os.getenv("FAST_AUTH_SECRET_KEY") or os.getenv("AUTH_SECRET")
+        if secret_key:
+            return secret_key
+
+        raise RuntimeError(
+            "FastAuth secret key is not configured. Set FAST_AUTH_SECRET_KEY "
+            "in .env or pass secret_key=... to FastAuth."
+        )
+
+    def _load_env(self) -> None:
+        for frame in inspect.stack():
+            filename = frame.filename
+            if f"{os.sep}fast_auth{os.sep}" in filename:
+                continue
+
+            env_path = Path(filename).resolve().parent / ".env"
+            if env_path.exists():
+                load_dotenv(env_path)
+                return
+
+        load_dotenv()

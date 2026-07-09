@@ -13,3 +13,4 @@ venv/
 htmlcov/
 app.db
 .env.*
+!examples/basic/.env
