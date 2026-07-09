@@ -21,6 +21,11 @@ class FastAuth:
         base_path: str = "/auth",
         access_token_expires_minutes: int = 60,
         email_and_password: bool | dict | EmailAndPasswordConfig = True,
+        session_cookie_name: str = "fast_auth_session",
+        session_cookie_secure: bool = False,
+        session_cookie_samesite: str = "lax",
+        session_cookie_domain: str | None = None,
+        session_cookie_path: str = "/",
     ) -> None:
         self._load_env()
         resolved_secret_key = secret_key or self._get_secret_key_from_env()
@@ -30,6 +35,11 @@ class FastAuth:
             database_url=resolved_database,
             base_path=base_path,
             access_token_expires_minutes=access_token_expires_minutes,
+            session_cookie_name=session_cookie_name,
+            session_cookie_secure=session_cookie_secure,
+            session_cookie_samesite=session_cookie_samesite,
+            session_cookie_domain=session_cookie_domain,
+            session_cookie_path=session_cookie_path,
             email_and_password=self._build_email_and_password_config(
                 email_and_password
             ),

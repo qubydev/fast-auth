@@ -27,7 +27,12 @@ def setup_db(
             "auth.py in ./, ./app, ./lib, ./src, ./src/app, or ./src/lib."
         )
 
-    auth = load_auth(config_path)
+    try:
+        auth = load_auth(config_path)
+    except RuntimeError as exc:
+        typer.echo(str(exc), err=True)
+        raise typer.Exit(1) from exc
+
     database_url = getattr(auth.config, "database_url", None)
     if not database_url:
         raise typer.BadParameter("FastAuth database URL is not configured.")

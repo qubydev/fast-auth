@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 
 from sqlalchemy import delete, insert, inspect, select
-from sqlalchemy.exc import NoSuchModuleError, OperationalError
+from sqlalchemy.exc import IntegrityError, NoSuchModuleError, OperationalError
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
 from fast_auth import db
@@ -62,7 +62,8 @@ class SQLAlchemyAuthAdapter:
         return db.table_names
 
     async def create_user(self, data):
-        email = str(data.email).lower()
+        email = str(data.email).strip().lower()
+        name = data.name.strip()
         existing_user = await self.get_user_by_email(email)
         if existing_user is not None:
             raise UserAlreadyExists()
@@ -74,7 +75,7 @@ class SQLAlchemyAuthAdapter:
                 await session.execute(
                     insert(db.user).values(
                         id=user_id,
-                        name=data.name,
+                        name=name,
                         email=email,
                         email_verified=False,
                     )
@@ -89,13 +90,15 @@ class SQLAlchemyAuthAdapter:
                     )
                 )
                 await session.commit()
+        except IntegrityError as exc:
+            raise UserAlreadyExists() from exc
         except OperationalError as exc:
             raise self._database_error(exc) from exc
 
         return await self.get_user_by_id(user_id)
 
     async def login_user(self, data, config):
-        user = await self.get_user_by_email(str(data.email).lower())
+        user = await self.get_user_by_email(str(data.email).strip().lower())
         if user is None:
             await self._hash_for_timing(data.password)
             raise InvalidCredentials()

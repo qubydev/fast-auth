@@ -84,9 +84,11 @@ def set_session_cookie(auth, response: Response, token: str) -> None:
         key=auth.config.session_cookie_name,
         value=token,
         httponly=True,
-        samesite="lax",
+        secure=auth.config.session_cookie_secure,
+        samesite=auth.config.session_cookie_samesite,
+        domain=auth.config.session_cookie_domain,
         max_age=auth.config.access_token_expires_minutes * 60,
-        path="/",
+        path=auth.config.session_cookie_path,
     )
 
 
@@ -94,6 +96,8 @@ def clear_session_cookie(auth, response: Response) -> None:
     response.delete_cookie(
         key=auth.config.session_cookie_name,
         httponly=True,
-        samesite="lax",
-        path="/",
+        secure=auth.config.session_cookie_secure,
+        samesite=auth.config.session_cookie_samesite,
+        domain=auth.config.session_cookie_domain,
+        path=auth.config.session_cookie_path,
     )
