@@ -13,7 +13,7 @@ class FastAuthConfig(BaseModel):
     base_path: str = "/auth"
     access_token_expires_minutes: int = Field(default=60, gt=0)
     token_algorithm: str = "HS256"
-    session_cookie_name: str = Field(default="fast_auth_session", min_length=1)
+    session_cookie_name: str = Field(default="fastauth_session", min_length=1)
     session_cookie_secure: bool = False
     session_cookie_samesite: Literal["lax", "strict", "none"] = "lax"
     session_cookie_domain: str | None = None

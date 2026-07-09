@@ -5,15 +5,15 @@ title: "CLI"
 The package installs one command:
 
 ```bash title="Terminal"
-fast-auth
+FastAuth
 ```
 
-## `fast-auth setup`
+## `fastauth setup`
 
 Creates FastAuth database tables from a user config file.
 
 ```bash title="Terminal"
-fast-auth setup
+fastauth setup
 ```
 
 Options:
@@ -37,12 +37,12 @@ Without `--config`, the CLI looks for `auth.py` in:
 ## Expected config shape
 
 ```python title="Python"
-from fast_auth import FastAuth
+from fastauth import FastAuth
 
 auth = FastAuth(database="sqlite:///./app.db")
 ```
 
-The config file must define an `auth` variable that is an instance of `fast_auth.FastAuth`.
+The config file must define an `auth` variable that is an instance of `fastauth.FastAuth`.
 
 ## Behavior
 
@@ -51,4 +51,4 @@ The config file must define an `auth` variable that is an instance of `fast_auth
 - aborts if `auth` is not a `FastAuth` instance
 - aborts if the database URL is missing
 - aborts if FastAuth tables already exist, unless `--force` is used
-- prints clean FastAuth setup errors without dumping internal traces
+- prints clean fastauth setup errors without dumping internal traces

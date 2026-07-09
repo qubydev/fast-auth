@@ -5,7 +5,7 @@ from pathlib import Path
 
 import typer
 
-from fast_auth import FastAuth
+from fastauth import FastAuth
 
 app = typer.Typer()
 
@@ -76,7 +76,7 @@ def load_auth(config_path: Path):
 
     sys.path.insert(0, str(resolved_path.parent))
     spec = importlib.util.spec_from_file_location(
-        "fast_auth_user_config",
+        "fastauth_user_config",
         resolved_path,
     )
     if spec is None or spec.loader is None:
@@ -90,7 +90,7 @@ def load_auth(config_path: Path):
         raise typer.BadParameter("Config file must define an `auth` variable.")
 
     if not isinstance(auth, FastAuth):
-        raise typer.BadParameter("`auth` must be an instance of fast_auth.FastAuth.")
+        raise typer.BadParameter("`auth` must be an instance of fastauth.FastAuth.")
 
     return auth
 

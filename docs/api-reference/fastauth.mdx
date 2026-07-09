@@ -5,7 +5,7 @@ title: "FastAuth"
 Main entrypoint:
 
 ```python title="Python"
-from fast_auth import FastAuth
+from fastauth import FastAuth
 ```
 
 ## Constructor
@@ -18,7 +18,7 @@ FastAuth(
     base_path: str = "/auth",
     access_token_expires_minutes: int = 60,
     email_and_password: bool | dict | EmailAndPasswordConfig = True,
-    session_cookie_name: str = "fast_auth_session",
+    session_cookie_name: str = "fastauth_session",
     session_cookie_secure: bool = False,
     session_cookie_samesite: str = "lax",
     session_cookie_domain: str | None = None,
@@ -31,8 +31,8 @@ FastAuth(
 | Name | Type | Description |
 | --- | --- | --- |
 | `database` | `str` | SQLAlchemy database URL. Common sync-looking URLs are normalized to async driver URLs. |
-| `secret_key` | `str | None` | Optional explicit secret key. If omitted, fast-auth reads `FAST_AUTH_SECRET_KEY` or `AUTH_SECRET` from `.env`/environment. |
-| `adapter` | `Any` | Optional custom adapter. If omitted, fast-auth uses `SQLAlchemyAuthAdapter`. |
+| `secret_key` | `str | None` | Optional explicit secret key. If omitted, FastAuth reads `FASTAUTH_SECRET_KEY` or `AUTH_SECRET` from `.env`/environment. |
+| `adapter` | `Any` | Optional custom adapter. If omitted, FastAuth uses `SQLAlchemyAuthAdapter`. |
 | `base_path` | `str` | Route prefix for auth API routes. Defaults to `/auth`. |
 | `access_token_expires_minutes` | `int` | Session token lifetime in minutes. Must be greater than `0`. |
 | `email_and_password` | `bool | dict | EmailAndPasswordConfig` | Enables or disables email/password routes. |

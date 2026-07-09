@@ -21,7 +21,7 @@ class FastAuth:
         base_path: str = "/auth",
         access_token_expires_minutes: int = 60,
         email_and_password: bool | dict | EmailAndPasswordConfig = True,
-        session_cookie_name: str = "fast_auth_session",
+        session_cookie_name: str = "fastauth_session",
         session_cookie_secure: bool = False,
         session_cookie_samesite: str = "lax",
         session_cookie_domain: str | None = None,
@@ -66,19 +66,19 @@ class FastAuth:
         return EmailAndPasswordConfig.model_validate(config)
 
     def _get_secret_key_from_env(self) -> str:
-        secret_key = os.getenv("FAST_AUTH_SECRET_KEY") or os.getenv("AUTH_SECRET")
+        secret_key = os.getenv("FASTAUTH_SECRET_KEY") or os.getenv("AUTH_SECRET")
         if secret_key:
             return secret_key
 
         raise RuntimeError(
-            "FastAuth secret key is not configured. Set FAST_AUTH_SECRET_KEY "
+            "FastAuth secret key is not configured. Set FASTAUTH_SECRET_KEY "
             "in .env or pass secret_key=... to FastAuth."
         )
 
     def _load_env(self) -> None:
         for frame in inspect.stack():
             filename = frame.filename
-            if f"{os.sep}fast_auth{os.sep}" in filename:
+            if f"{os.sep}fastauth{os.sep}" in filename:
                 continue
 
             env_path = Path(filename).resolve().parent / ".env"

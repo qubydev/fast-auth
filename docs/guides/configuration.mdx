@@ -6,17 +6,17 @@ description: "Configure FastAuth for your app."
 Most apps start with only a database URL.
 
 ```python title="auth.py"
-from fast_auth import FastAuth
+from fastauth import FastAuth
 
 auth = FastAuth(database="sqlite:///./app.db")
 ```
 
 ## Secret key
 
-fast-auth loads `.env` automatically.
+FastAuth loads `.env` automatically.
 
 ```env title=".env"
-FAST_AUTH_SECRET_KEY=change-this-secret-for-local-development
+FASTAUTH_SECRET_KEY=change-this-secret-for-local-development
 ```
 
 You can also pass the secret directly:
@@ -31,7 +31,7 @@ auth = FastAuth(
 Secret lookup order:
 
 1. `secret_key=...`
-2. `FAST_AUTH_SECRET_KEY`
+2. `FASTAUTH_SECRET_KEY`
 3. `AUTH_SECRET`
 
 ## Base path
@@ -69,7 +69,7 @@ auth = FastAuth(
 
 ## Session cookies
 
-By default, fast-auth sets an HttpOnly cookie named `fast_auth_session`.
+By default, FastAuth sets an HttpOnly cookie named `fastauth_session`.
 
 ```python title="auth.py"
 auth = FastAuth(

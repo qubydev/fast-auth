@@ -8,14 +8,14 @@ The repo includes a working example in `examples/basic`.
 ## From the project root
 
 ```bash title="From project root"
-fast-auth setup --config examples/basic/auth.py --force
+fastauth setup --config examples/basic/auth.py --force
 uvicorn examples.basic.main:app --reload
 ```
 
 ## From inside `examples/basic`
 
 ```bash title="From examples/basic"
-fast-auth setup --config auth.py --force
+fastauth setup --config auth.py --force
 uvicorn main:app --reload
 ```
 
@@ -24,7 +24,7 @@ For the SQLite example, run setup and uvicorn from the same directory so both co
 ## Example auth config
 
 ```python title="examples/basic/auth.py"
-from fast_auth import FastAuth
+from fastauth import FastAuth
 
 auth = FastAuth(
     database="sqlite:///./app.db",

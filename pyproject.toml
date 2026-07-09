@@ -3,13 +3,32 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "fast-auth"
+name = "fastauth"
 version = "0.1.0"
 description = "A tiny authentication toolkit for FastAPI."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { file = "LICENSE" }
-authors = [{ name = "fast-auth contributors" }]
+authors = [{ name = "FastAuth contributors" }]
+keywords = ["fastapi", "auth", "authentication", "sessions", "sqlalchemy"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Web Environment",
+    "Framework :: FastAPI",
+    "Framework :: Pydantic :: 2",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Internet :: WWW/HTTP",
+    "Topic :: Internet :: WWW/HTTP :: Session",
+    "Topic :: Security",
+    "Typing :: Typed",
+]
 dependencies = [
     "fastapi>=0.110.0",
     "pydantic>=2.0.0",
@@ -20,7 +39,6 @@ dependencies = [
     "sqlalchemy>=2.0.0",
     "aiosqlite>=0.19.0",
     "typer>=0.12.0",
-    "uvicorn>=0.30.0",
 ]
 
 [project.optional-dependencies]
@@ -36,10 +54,10 @@ all = [
 ]
 
 [project.scripts]
-fast-auth = "fast_auth.cli.main:main"
+fastauth = "fastauth.cli.main:main"
 
 [tool.hatch.build.targets.wheel]
-packages = ["fast_auth"]
+packages = ["fastauth"]
 
 [tool.ruff]
 line-length = 88
@@ -50,6 +68,6 @@ select = ["E", "F", "I", "UP", "B"]
 
 [tool.ruff.lint.per-file-ignores]
 "examples/**/*.py" = ["B008"]
-"fast_auth/cli/main.py" = ["B008"]
-"fast_auth/dependencies.py" = ["B008"]
-"fast_auth/routing.py" = ["B008"]
+"fastauth/cli/main.py" = ["B008"]
+"fastauth/dependencies.py" = ["B008"]
+"fastauth/routing.py" = ["B008"]

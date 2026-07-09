@@ -31,7 +31,7 @@ def database_install_hint(database_url: str) -> str | None:
     if extra is None:
         return None
 
-    return f"Install the database driver with `pip install fast-auth[{extra}]`."
+    return f"Install the database driver with `pip install fastauth[{extra}]`."
 
 
 def _get_drivername(database_url: str) -> str:

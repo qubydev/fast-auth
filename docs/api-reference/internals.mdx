@@ -2,9 +2,9 @@
 title: "Internal Helpers"
 ---
 
-These modules support the public API. Prefer importing from documented public entrypoints unless you are extending fast-auth itself.
+These modules support the public API. Prefer importing from documented public entrypoints unless you are extending FastAuth itself.
 
-## `fast_auth.database`
+## `fastauth.database`
 
 Database URL helpers.
 
@@ -24,10 +24,10 @@ Returns the matching install hint for optional database drivers.
 
 Examples:
 
-- `postgresql+asyncpg://...` -> `pip install fast-auth[postgres]`
-- `mysql+asyncmy://...` -> `pip install fast-auth[mysql]`
+- `postgresql+asyncpg://...` -> `pip install fastauth[postgres]`
+- `mysql+asyncmy://...` -> `pip install fastauth[mysql]`
 
-## `fast_auth.dependencies`
+## `fastauth.dependencies`
 
 Dependency factory used by `FastAuth.user()`.
 
@@ -40,7 +40,7 @@ Returns a FastAPI dependency that:
 3. loads the user through `auth.adapter.get_user_by_session_token`
 4. raises `401` when auth is missing or invalid
 
-## `fast_auth.routing`
+## `fastauth.routing`
 
 Route factory and cookie helpers.
 
@@ -56,7 +56,7 @@ Sets the configured HttpOnly session cookie.
 
 Deletes the configured session cookie.
 
-## `fast_auth.cli.main`
+## `fastauth.cli.main`
 
 CLI implementation details.
 

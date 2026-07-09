@@ -4,13 +4,13 @@ description: "Add auth to FastAPI."
 ---
 
 export const SecretGenerator = () => {
-  const [secret, setSecret] = useState("FAST_AUTH_SECRET_KEY=");
+  const [secret, setSecret] = useState("FASTAUTH_SECRET_KEY=");
 
   const generateSecret = async () => {
     const bytes = new Uint8Array(32);
     crypto.getRandomValues(bytes);
     const value =
-      "FAST_AUTH_SECRET_KEY=" + btoa(String.fromCharCode(...bytes));
+      "FASTAUTH_SECRET_KEY=" + btoa(String.fromCharCode(...bytes));
 
     setSecret(value);
     await navigator.clipboard.writeText(value);
@@ -37,7 +37,7 @@ Set up email/password auth with SQLite, database sessions, and a protected route
 ## Install
 
 ```bash title="Terminal"
-pip install fast-auth
+pip install fastauth
 ```
 
 ## Create `.env`
@@ -51,7 +51,7 @@ Click the button to generate and copy a secret.
 ## Create `auth.py`
 
 ```python title="auth.py"
-from fast_auth import FastAuth
+from fastauth import FastAuth
 
 auth = FastAuth(
     database="sqlite:///./app.db",
@@ -62,13 +62,13 @@ auth = FastAuth(
 ## Create the tables
 
 ```bash title="Terminal"
-fast-auth setup
+fastauth setup
 ```
 
 If your config file is somewhere else, pass it explicitly:
 
 ```bash title="Terminal"
-fast-auth setup --config path/to/auth.py
+fastauth setup --config path/to/auth.py
 ```
 
 ## Mount the router

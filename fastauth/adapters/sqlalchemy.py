@@ -8,12 +8,12 @@ from sqlalchemy import delete, insert, inspect, select
 from sqlalchemy.exc import IntegrityError, NoSuchModuleError, OperationalError
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
-from fast_auth import db
-from fast_auth.database import database_install_hint
-from fast_auth.exceptions import DatabaseNotSetup, InvalidCredentials, UserAlreadyExists
-from fast_auth.security.password import hash_password, verify_password
+from fastauth import db
+from fastauth.database import database_install_hint
+from fastauth.exceptions import DatabaseNotSetup, InvalidCredentials, UserAlreadyExists
+from fastauth.security.password import hash_password, verify_password
 
-logger = logging.getLogger("fast_auth")
+logger = logging.getLogger("fastauth")
 
 
 @dataclass
@@ -216,7 +216,7 @@ class SQLAlchemyAuthAdapter:
         if "no such table" in str(exc).lower():
             logger.error(
                 "FastAuth database tables are missing for %s. "
-                "Run `fast-auth setup` from the same project root as your app, "
+                "Run `fastauth setup` from the same project root as your app, "
                 "or verify the configured database URL.",
                 self.database_url,
             )

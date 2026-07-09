@@ -2,7 +2,7 @@
 title: "Configuration"
 ---
 
-Config models live in `fast_auth.config`.
+Config models live in `fastauth.config`.
 
 ## `FastAuthConfig`
 
@@ -15,7 +15,7 @@ class FastAuthConfig(BaseModel):
     base_path: str = "/auth"
     access_token_expires_minutes: int = 60
     token_algorithm: str = "HS256"
-    session_cookie_name: str = "fast_auth_session"
+    session_cookie_name: str = "fastauth_session"
     session_cookie_secure: bool = False
     session_cookie_samesite: Literal["lax", "strict", "none"] = "lax"
     session_cookie_domain: str | None = None
@@ -48,7 +48,7 @@ Email/password config controls whether email/password routes are mounted.
 Secret key lookup order:
 
 1. explicit `secret_key=...`
-2. `FAST_AUTH_SECRET_KEY`
+2. `FASTAUTH_SECRET_KEY`
 3. `AUTH_SECRET`
 
 `BETTER_AUTH_SECRET` is intentionally not supported.

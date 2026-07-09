@@ -1,4 +1,4 @@
-from fast_auth import FastAuth
+from fastauth import FastAuth
 
 auth = FastAuth(
     database="sqlite:///./app.db",

@@ -1,24 +1,24 @@
-# fast-auth
+# FastAuth
 
-A minimal authentication toolkit for FastAPI, inspired by the quick setup style of Better Auth.
+A tiny authentication toolkit for FastAPI.
 
-fast-auth is experimental. The MVP supports email/password signup, email/password login, database-backed sessions, database table setup, HttpOnly session cookies, and a FastAPI dependency for protected routes.
+FastAuth gives FastAPI apps a simple way to add authentication without building the same routes, sessions, and database setup from scratch.
 
 ## Install
 
 ```bash
-pip install fast-auth
+pip install fastauth
 ```
 
 Default install supports SQLite. For production databases, install the matching driver extra:
 
 ```bash
-pip install "fast-auth[postgres]"
-pip install "fast-auth[mysql]"
-pip install "fast-auth[all]"
+pip install "fastauth[postgres]"
+pip install "fastauth[mysql]"
+pip install "fastauth[all]"
 ```
 
-Supported MVP database targets:
+Supported database targets:
 
 - SQLite: `sqlite:///./app.db` or `sqlite+aiosqlite:///./app.db`
 - PostgreSQL, Neon, Supabase Postgres: `postgresql://...` or `postgresql+asyncpg://...`
@@ -29,11 +29,11 @@ Supported MVP database targets:
 Create `.env` next to `auth.py`:
 
 ```env
-FAST_AUTH_SECRET_KEY=change-this-secret-for-local-development
+FASTAUTH_SECRET_KEY=change-this-secret-for-local-development
 ```
 
 ```python
-from fast_auth import FastAuth
+from fastauth import FastAuth
 
 auth = FastAuth(
     database="sqlite:///./app.db",
@@ -46,22 +46,22 @@ auth = FastAuth(
 ## Set Up The Database
 
 ```bash
-fast-auth setup
+fastauth setup
 ```
 
 The CLI looks for `auth.py` in `./`, `./app`, `./lib`, `./src`, `./src/app`, and `./src/lib`.
-For SQLite, the relative database path is resolved from the directory where you run the command or server. Run `fast-auth setup` and `uvicorn` from the same project root.
+For SQLite, the relative database path is resolved from the directory where you run the command or server. Run `fastauth setup` and `uvicorn` from the same project root.
 
 Use a custom path:
 
 ```bash
-fast-auth setup --config examples/basic/auth.py
+fastauth setup --config examples/basic/auth.py
 ```
 
 Drop and recreate FastAuth tables:
 
 ```bash
-fast-auth setup --force
+fastauth setup --force
 ```
 
 ## Mount Routes
@@ -120,14 +120,14 @@ curl http://127.0.0.1:8000/auth/me \
 From the project root:
 
 ```bash
-fast-auth setup --config examples/basic/auth.py
+fastauth setup --config examples/basic/auth.py
 uvicorn examples.basic.main:app --reload
 ```
 
 Or from inside `examples/basic`:
 
 ```bash
-fast-auth setup --config auth.py
+fastauth setup --config auth.py
 uvicorn main:app --reload
 ```
 

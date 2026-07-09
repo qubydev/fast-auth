@@ -11,7 +11,7 @@ app.include_router(auth.router)
 
 @app.get("/")
 async def root():
-    return {"message": "fast-auth basic example"}
+    return {"message": "FastAuth basic example"}
 
 
 @app.get("/protected")
